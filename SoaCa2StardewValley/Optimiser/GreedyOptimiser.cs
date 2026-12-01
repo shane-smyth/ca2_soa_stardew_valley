@@ -2,6 +2,10 @@
 
 namespace SoaCa2StardewValley.Optimiser;
 
+/// <summary>
+/// Greedy strategy: rank crops by profit per tile per day, then buy as many of the best crop as
+/// the gold and free tiles allow, then the next best, and so on.
+/// </summary>
 public class GreedyOptimiser : PlanOptimiserBase
 {
     public override PlanStrategy Strategy => PlanStrategy.Greedy;
