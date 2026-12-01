@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using SoaCa2StardewValley.Models;
 using SoaCa2StardewValley.Services;
+using System.Text.Json.Serialization;
+using SoaCa2StardewValley.Optimiser;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +36,12 @@ builder.Services
     });
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<ITokenService, TokenService>();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+builder.Services.AddScoped<IPlanOptimiser, GreedyOptimiser>();
+builder.Services.AddScoped<IPlanOptimiser, DynamicOptimiser>();
 
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options =>
