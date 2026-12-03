@@ -4,11 +4,13 @@ using SoaCa2StardewValley.Data;
 using SoaCa2StardewValley.Dtos;
 using SoaCa2StardewValley.Models;
 using SoaCa2StardewValley.Services;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace SoaCa2StardewValley.Controllers;
 
 // Registration and login. Both return a JWT the client uses on protected endpoints.
 [ApiController]
+[EnableRateLimiting("auth")]
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
