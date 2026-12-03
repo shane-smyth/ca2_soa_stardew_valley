@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoaCa2StardewValley", "SoaCa2StardewValley\SoaCa2StardewValley.csproj", "{A68E465C-DF8C-43B7-87BE-3BB12CC26140}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoaCa2StardewValley.UnitTests", "SoaCa2StardewValley.UnitTests\SoaCa2StardewValley.UnitTests.csproj", "{786AEB5F-700B-47B8-94AC-68F167889F40}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{A68E465C-DF8C-43B7-87BE-3BB12CC26140}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A68E465C-DF8C-43B7-87BE-3BB12CC26140}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A68E465C-DF8C-43B7-87BE-3BB12CC26140}.Release|Any CPU.Build.0 = Release|Any CPU
+		{786AEB5F-700B-47B8-94AC-68F167889F40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{786AEB5F-700B-47B8-94AC-68F167889F40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{786AEB5F-700B-47B8-94AC-68F167889F40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{786AEB5F-700B-47B8-94AC-68F167889F40}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
