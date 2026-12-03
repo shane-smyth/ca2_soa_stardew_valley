@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using SoaCa2StardewValley.Models; // change if your models use a different namespace
+using SoaCa2StardewValley.Models;
 
 namespace SoaCa2StardewValley.Data;
 
@@ -7,7 +7,6 @@ namespace SoaCa2StardewValley.Data;
 /// Reference data loaded through EF Core's HasData, so it is created by a migration and
 /// anyone running the project gets the same crops and seasons.
 /// Source: Stardew Valley Wiki, https://stardewvalleywiki.com/Crops
-/// IMPORTANT: values are base prices written from memory. Check each against the wiki before you submit.
 /// </summary>
 public static class SeedData
 {
