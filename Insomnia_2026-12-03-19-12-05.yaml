@@ -1,0 +1,1442 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Stardew Planner API
+meta:
+  id: wrk_b896877bec43481a9806aeb37030c44c
+  created: 1796308314896
+  modified: 1796308314896
+  description: SD4 SOA CA2 - Stardew Valley planner API
+collection:
+  - name: 1 - Auth
+    meta:
+      id: fld_0e395c092c5d4813b0f9ea6f2243e8e3
+      created: 1796308314901
+      modified: 1796308314901
+      sortKey: 100
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/api/auth/register"
+        name: Register user (201)
+        meta:
+          id: req_c3c89c4d8c9f46399263c70e348fdeff
+          created: 1796308314903
+          modified: 1796308314903
+          isPrivate: false
+          description: "Expect 201 and a token. Run twice: second time returns 409
+            (duplicate email)."
+          sortKey: 200
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "shane@test.com",
+              "password": "Test123!",
+              "displayName": "Shane"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/auth/register"
+        name: Register weak password (400)
+        meta:
+          id: req_c6e061df3c1a44a0b65db8f6fd38b5fe
+          created: 1796308314905
+          modified: 1796308314905
+          isPrivate: false
+          description: "Expect 400: password fails validation."
+          sortKey: 300
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "weak@test.com",
+              "password": "abc",
+              "displayName": "Weak"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/auth/login"
+        name: Login as user (200)
+        meta:
+          id: req_6b3f2c8dad8242d685535b3eacecfabb
+          created: 1796308314907
+          modified: 1796308314907
+          isPrivate: false
+          description: Run this once so the user token is available to the 'user' requests.
+          sortKey: 400
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "shane@test.com",
+              "password": "Test123!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/auth/login"
+        name: Login as admin (200)
+        meta:
+          id: req_faf9addb90504e669043bcdd58d447a1
+          created: 1796308314909
+          modified: 1796308314909
+          isPrivate: false
+          description: Run this once so the admin token is available to the 'admin'
+            requests. Roles should include Admin.
+          sortKey: 500
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "admin@stardew.local",
+              "password": "Admin123!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/auth/login"
+        name: Login wrong password (401)
+        meta:
+          id: req_e108dd3530fc4c9b8b300138c5161101
+          created: 1796308314911
+          modified: 1796308314911
+          isPrivate: false
+          description: Expect 401.
+          sortKey: 600
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "shane@test.com",
+              "password": "WrongPass1!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/auth/login"
+        name: Rate limit test - send 11 times (expect 429)
+        meta:
+          id: req_88354716687845009d673b6220e664c5
+          created: 1796308314983
+          modified: 1796308314983
+          isPrivate: false
+          description: Click Send 11 times quickly. The first 10 return 401, the 11th
+            returns 429 Too Many Requests with a Retry-After header. Wait a
+            minute and it works again. Run this last.
+          sortKey: 5300
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "shane@test.com",
+              "password": "WrongPass1!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 2 - Crops
+    meta:
+      id: fld_37c8271fe57d4f1eafc46bde930a71a8
+      created: 1796308314912
+      modified: 1796308314912
+      sortKey: 700
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/api/crops"
+        name: List all crops (200)
+        meta:
+          id: req_a455f6f347b5492889532433ceb56eac
+          created: 1796308314914
+          modified: 1796308314914
+          isPrivate: false
+          description: ""
+          sortKey: 800
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops?seasonId=1"
+        name: List Spring crops (200)
+        meta:
+          id: req_cd1c66b1b9e048f1a39ed5c696a83910
+          created: 1796308314916
+          modified: 1796308314916
+          isPrivate: false
+          description: "seasonId: 1 Spring, 2 Summer, 3 Fall, 4 Winter."
+          sortKey: 900
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops/3"
+        name: Get crop 3 (200)
+        meta:
+          id: req_a025b5bd1c224542987e57c798756522
+          created: 1796308314918
+          modified: 1796308314918
+          isPrivate: false
+          description: Cauliflower.
+          sortKey: 1000
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops/999"
+        name: Get missing crop (404)
+        meta:
+          id: req_baeb5e395f854a4f89c834f2f6b263f4
+          created: 1796308314919
+          modified: 1796308314919
+          isPrivate: false
+          description: ""
+          sortKey: 1100
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops"
+        name: Create crop - no token (401)
+        meta:
+          id: req_ed4d6b4a709540bca59896875cb88670
+          created: 1796308314921
+          modified: 1796308314921
+          isPrivate: false
+          description: Only works once Admin protection is added to the controller.
+          sortKey: 1200
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Crop",
+              "seedCost": 10,
+              "growthDays": 5,
+              "regrowDays": null,
+              "sellPrice": 30,
+              "yieldPerHarvest": 1,
+              "seasonIds": [
+                1
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops"
+        name: Create crop - user token (403)
+        meta:
+          id: req_a0cef008f1ef41018f27c900c19b218c
+          created: 1796308314922
+          modified: 1796308314922
+          isPrivate: false
+          description: Only works once Admin protection is added. Normal user is forbidden.
+          sortKey: 1300
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Crop",
+              "seedCost": 10,
+              "growthDays": 5,
+              "regrowDays": null,
+              "sellPrice": 30,
+              "yieldPerHarvest": 1,
+              "seasonIds": [
+                1
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops"
+        name: Create crop - admin (201)
+        meta:
+          id: req_7613900708ef4c8fa78f609ead02b9aa
+          created: 1796308314924
+          modified: 1796308314924
+          isPrivate: false
+          description: Expect 201. Running again returns 409 (duplicate name). Note the
+            new id in the response.
+          sortKey: 1400
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Crop",
+              "seedCost": 10,
+              "growthDays": 5,
+              "regrowDays": null,
+              "sellPrice": 30,
+              "yieldPerHarvest": 1,
+              "seasonIds": [
+                1
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops"
+        name: Create crop - invalid (400)
+        meta:
+          id: req_f9646165b42a4f7d9ddc3a9bf261c381
+          created: 1796308314925
+          modified: 1796308314925
+          isPrivate: false
+          description: "Expect 400: seedCost must be at least 1."
+          sortKey: 1500
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Bad Crop",
+              "seedCost": -5,
+              "growthDays": 5,
+              "sellPrice": 30,
+              "yieldPerHarvest": 1,
+              "seasonIds": [
+                1
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops/27"
+        name: Update crop 27 (204)
+        meta:
+          id: req_a3134444fd144bb19b08de89655d6c04
+          created: 1796308314927
+          modified: 1796308314927
+          isPrivate: false
+          description: Change 27 to the id returned by Create crop. Expect 204.
+          sortKey: 1600
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Crop",
+              "seedCost": 15,
+              "growthDays": 6,
+              "regrowDays": null,
+              "sellPrice": 45,
+              "yieldPerHarvest": 1,
+              "seasonIds": [
+                1,
+                2
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/crops/27"
+        name: Delete crop 27 (204)
+        meta:
+          id: req_17c7a85cc8c640149726f6eb0e27fd36
+          created: 1796308314928
+          modified: 1796308314928
+          isPrivate: false
+          description: Change 27 to the id returned by Create crop. Expect 204, then 404
+            if repeated.
+          sortKey: 1700
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 3 - Seasons
+    meta:
+      id: fld_d58c006055c74e7fa16ad34c84401617
+      created: 1796308314929
+      modified: 1796308314929
+      sortKey: 1800
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/api/seasons"
+        name: List seasons (200)
+        meta:
+          id: req_ba41a0525ec8498484193458c247b043
+          created: 1796308314931
+          modified: 1796308314931
+          isPrivate: false
+          description: ""
+          sortKey: 1900
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons/2"
+        name: Get season 2 (200)
+        meta:
+          id: req_6b2a8082ad6c446bb9a8181ae44bf334
+          created: 1796308314933
+          modified: 1796308314933
+          isPrivate: false
+          description: Summer.
+          sortKey: 2000
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons/99"
+        name: Get missing season (404)
+        meta:
+          id: req_07cac7d8664e46b6b4ec5c8f61425739
+          created: 1796308314934
+          modified: 1796308314934
+          isPrivate: false
+          description: ""
+          sortKey: 2100
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons"
+        name: Create season - user token (403)
+        meta:
+          id: req_43017b4380d0401e8ce96dbd43935daa
+          created: 1796308314961
+          modified: 1796308314961
+          isPrivate: false
+          description: ""
+          sortKey: 3800
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Season",
+              "lengthInDays": 28
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons"
+        name: Create season - admin (201)
+        meta:
+          id: req_e27ee977815845bab277e723024107d6
+          created: 1796308314962
+          modified: 1796308314962
+          isPrivate: false
+          description: Note the id (probably 5). Running again returns 409.
+          sortKey: 3900
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Season",
+              "lengthInDays": 28
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons"
+        name: Create season - invalid (400)
+        meta:
+          id: req_391ec102177741edba36c20f608a2a2d
+          created: 1796308314964
+          modified: 1796308314964
+          isPrivate: false
+          description: ""
+          sortKey: 4000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "X",
+              "lengthInDays": 0
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons/5"
+        name: Update season 5 (204)
+        meta:
+          id: req_ceecb6007de0432e9750838c3f23ba34
+          created: 1796308314965
+          modified: 1796308314965
+          isPrivate: false
+          description: Use the id from Create season.
+          sortKey: 4100
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Test Season Renamed",
+              "lengthInDays": 28
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons/5"
+        name: Delete season 5 (204)
+        meta:
+          id: req_346136ce70064d7b92f91f584eb57014
+          created: 1796308314967
+          modified: 1796308314967
+          isPrivate: false
+          description: ""
+          sortKey: 4200
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/seasons/1"
+        name: Delete season 1 (409, in use)
+        meta:
+          id: req_74c1545c67b7465a9ac4c8960cb0dcf9
+          created: 1796308314968
+          modified: 1796308314968
+          isPrivate: false
+          description: Spring is used by crops, so it cannot be deleted.
+          sortKey: 4300
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 4 - Plans
+    meta:
+      id: fld_5f74d4968ef4426b9c918b6845ac6494
+      created: 1796308314935
+      modified: 1796308314935
+      sortKey: 2200
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - no token (401)
+        meta:
+          id: req_a0e25a6ef90a4def83998bc1a0a41457
+          created: 1796308314936
+          modified: 1796308314936
+          isPrivate: false
+          description: ""
+          sortKey: 2300
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - greedy with reinvestment (200)
+        meta:
+          id: req_9305c7a035e24427856f548792b455b1
+          created: 1796308314938
+          modified: 1796308314938
+          isPrivate: false
+          description: Nothing is saved. Entries flagged isReinvestment were paid for by
+            harvests.
+          sortKey: 2400
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - dynamic programming, plant once (200)
+        meta:
+          id: req_3d0ae6afe37f4a74824c1d67c368e34d
+          created: 1796308314939
+          modified: 1796308314939
+          isPrivate: false
+          description: ""
+          sortKey: 2500
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "DynamicProgramming",
+              "reinvestEarnings": false
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - winter, no crops (200, empty)
+        meta:
+          id: req_ab315082fd864688a7416d20a9d9104c
+          created: 1796308314941
+          modified: 1796308314941
+          isPrivate: false
+          description: Empty plan, profit 0.
+          sortKey: 2600
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 4,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - last day of season (200, empty)
+        meta:
+          id: req_d1c6ac73f9aa42cb97d1b631941c0a4a
+          created: 1796308314942
+          modified: 1796308314942
+          isPrivate: false
+          description: ""
+          sortKey: 2700
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 28,
+              "strategy": "Greedy",
+              "reinvestEarnings": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - invalid tiles (400)
+        meta:
+          id: req_48ca0abf2c724299a3993aa63a2ac011
+          created: 1796308314944
+          modified: 1796308314944
+          isPrivate: false
+          description: ""
+          sortKey: 2800
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 0,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/calculate"
+        name: Calculate - unknown season (400)
+        meta:
+          id: req_caca9095c3334c198ad1c8b52ba88bb8
+          created: 1796308314945
+          modified: 1796308314945
+          isPrivate: false
+          description: ""
+          sortKey: 2900
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 99,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/compare"
+        name: Compare greedy vs DP (200)
+        meta:
+          id: req_150e276680b94ff2af20ecf804e94037
+          created: 1796308314947
+          modified: 1796308314947
+          isPrivate: false
+          description: Returns both strategies and profitDifference.
+          sortKey: 3000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 10,
+              "startingGold": 300,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": false
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans"
+        name: Create plan (201)
+        meta:
+          id: req_4c9fb18affa44bc58aba5f2b98146869
+          created: 1796308314949
+          modified: 1796308314949
+          isPrivate: false
+          description: Note the id in the response.
+          sortKey: 3100
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "Greedy",
+              "reinvestEarnings": true,
+              "name": "Spring start"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans"
+        name: List my plans (200)
+        meta:
+          id: req_f8eade9319db460a9638d7760f024641
+          created: 1796308314950
+          modified: 1796308314950
+          isPrivate: false
+          description: ""
+          sortKey: 3200
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1"
+        name: Get plan 1 (200)
+        meta:
+          id: req_0b781af2729346d49720a5768881389f
+          created: 1796308314954
+          modified: 1796308314954
+          isPrivate: false
+          description: Change 1 to the id returned by Create plan.
+          sortKey: 3300
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/999"
+        name: Get missing plan (404)
+        meta:
+          id: req_abe7c796dd1044fe8fbc6e5ea2c827eb
+          created: 1796308314956
+          modified: 1796308314956
+          isPrivate: false
+          description: ""
+          sortKey: 3400
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1"
+        name: Get plan 1 as admin (404, not owner)
+        meta:
+          id: req_a71bd9f154a646548ad44d7f1ce71f41
+          created: 1796308314957
+          modified: 1796308314957
+          isPrivate: false
+          description: "Ownership check: another user's plan looks like it does not exist."
+          sortKey: 3500
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1"
+        name: Update plan 1 (204)
+        meta:
+          id: req_8e4885632a0e45d9a4c0fd6739a4a7ce
+          created: 1796308314958
+          modified: 1796308314958
+          isPrivate: false
+          description: Change 1 to the id returned by Create plan. Entries are recalculated.
+          sortKey: 3600
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "tileCount": 20,
+              "startingGold": 500,
+              "seasonId": 1,
+              "startDay": 1,
+              "strategy": "DynamicProgramming",
+              "reinvestEarnings": false,
+              "name": "Spring start (DP)"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1"
+        name: Delete plan 1 (204)
+        meta:
+          id: req_bbd8dc4b0e144e758d699503ca45b5a8
+          created: 1796308314959
+          modified: 1796308314959
+          isPrivate: false
+          description: Change 1 to the id returned by Create plan. Repeat to see 404.
+          sortKey: 3700
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 5 - Plan entries
+    meta:
+      id: fld_7cbedc7dc66c48d4bb1423366d8ed8bb
+      created: 1796308314969
+      modified: 1796308314969
+      sortKey: 4400
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/api/plans/1/entries"
+        name: List entries of plan 1 (200)
+        meta:
+          id: req_6523e2fec4fc42dd9b4fb8ae4192b0b1
+          created: 1796308314970
+          modified: 1796308314970
+          isPrivate: false
+          description: Create a plan first (4 - Plans, Create plan) so plan 1 exists. Run
+            Create plan before these.
+          sortKey: 4500
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries"
+        name: Add entry (201)
+        meta:
+          id: req_45bb26b4732d4597931ad9044071e441
+          created: 1796308314972
+          modified: 1796308314972
+          isPrivate: false
+          description: Create a plan first (4 - Plans, Create plan) so plan 1 exists. Run
+            Create plan before these. Note the entry id in the response.
+          sortKey: 4600
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "cropId": 1,
+              "quantity": 5,
+              "dayPlanted": 3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries/1"
+        name: Get entry (200)
+        meta:
+          id: req_af0c5d5001954c2e825c5ea71186e97c
+          created: 1796308314973
+          modified: 1796308314973
+          isPrivate: false
+          description: Change the last 1 to an entry id from the list.
+          sortKey: 4700
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries"
+        name: Add entry - crop not in season (400)
+        meta:
+          id: req_32bdcf98b8ae4a89aafccd480b7d65df
+          created: 1796308314975
+          modified: 1796308314975
+          isPrivate: false
+          description: Melon grows in Summer, the plan is Spring.
+          sortKey: 4800
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "cropId": 9,
+              "quantity": 5,
+              "dayPlanted": 3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries"
+        name: Add entry - too late to grow (400)
+        meta:
+          id: req_77b8cc428ba647e2920f72720efbb5f9
+          created: 1796308314976
+          modified: 1796308314976
+          isPrivate: false
+          description: ""
+          sortKey: 4900
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "cropId": 3,
+              "quantity": 5,
+              "dayPlanted": 28
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries/1"
+        name: Update entry (204)
+        meta:
+          id: req_3b806b569a48422e843a19eeaa55cc61
+          created: 1796308314978
+          modified: 1796308314978
+          isPrivate: false
+          description: Change the last 1 to an entry id.
+          sortKey: 5000
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "cropId": 4,
+              "quantity": 8,
+              "dayPlanted": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries/1"
+        name: Delete entry (204)
+        meta:
+          id: req_e1fa145c8b714913814b314fddaad482
+          created: 1796308314979
+          modified: 1796308314979
+          isPrivate: false
+          description: Change the last 1 to an entry id. Repeat to see 404.
+          sortKey: 5100
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6b3f2c8dad8242d685535b3eacecfabb',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/api/plans/1/entries"
+        name: List entries as admin (404, not owner)
+        meta:
+          id: req_f9dbd0a1c7d34c73b5e189cae624af1f
+          created: 1796308314981
+          modified: 1796308314981
+          isPrivate: false
+          description: ""
+          sortKey: 5200
+        method: GET
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_faf9addb90504e669043bcdd58d447a1',
+            'b64::JC50b2tlbg==::46b', 'no-history', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_b20ddb9cc69a7bdb656a833c235d40b8fd9f1ff7
+    created: 1796308315138
+    modified: 1796308315138
+environments:
+  name: Base Environment
+  meta:
+    id: env_e68bb305d2944b45a2dff23a3e6b9899
+    created: 1796308314899
+    modified: 1796308314899
+    isPrivate: false
+  data:
+    base_url: http://localhost:5149
